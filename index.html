@@ -17,8 +17,8 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- EmailJS v4 -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
@@ -1231,6 +1231,7 @@
     
 
     <!-- JavaScript -->
+    <script src="config.js"></script>
     <script>
       // Mobile menu toggle
       const menuBtn = document.getElementById('mobile-menu-button');
@@ -1252,6 +1253,62 @@
           });
         });
       }
+    </script>
+    <script type="text/javascript">
+      (function(){
+        if (window.emailjs) {
+          const cfg = window.APP_CONFIG || {};
+          if (cfg.EMAILJS_PUBLIC_KEY) {
+            emailjs.init({ publicKey: cfg.EMAILJS_PUBLIC_KEY });
+          }
+        }
+      })();
+    </script>
+    <script type="text/javascript">
+      // Contact form -> EmailJS
+      (function(){
+        const form = document.getElementById('contact-form');
+        if (!form || !window.emailjs) return;
+        const cfg = window.APP_CONFIG || {};
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameEl = document.getElementById('name');
+          const emailEl = document.getElementById('email');
+          const msgEl = document.getElementById('message');
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const successBox = document.getElementById('success-message');
+          const errorBox = document.getElementById('error-message');
+          const wrap = document.getElementById('form-message');
+
+          wrap?.classList.remove('hidden');
+          successBox?.classList.add('hidden');
+          errorBox?.classList.add('hidden');
+
+          submitBtn.disabled = true;
+          const original = submitBtn.textContent;
+          submitBtn.textContent = 'Sending...';
+
+          try {
+            await emailjs.send(
+              cfg.EMAILJS_SERVICE_ID,
+              cfg.EMAILJS_TEMPLATE_ID,
+              {
+                from_name: nameEl?.value || '',
+                from_email: emailEl?.value || '',
+                message: msgEl?.value || ''
+              }
+            );
+            successBox?.classList.remove('hidden');
+            form.reset();
+          } catch (err) {
+            console.error('EmailJS send error:', err);
+            errorBox?.classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = original;
+          }
+        });
+      })();
     </script>
     <script src="script.js"></script>
 </body>
