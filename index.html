@@ -1293,9 +1293,12 @@
               cfg.EMAILJS_SERVICE_ID,
               cfg.EMAILJS_TEMPLATE_ID,
               {
+                // support both {{from_name}} and {{name}} in template
                 from_name: nameEl?.value || '',
+                name: nameEl?.value || '',
                 from_email: emailEl?.value || '',
-                message: msgEl?.value || ''
+                message: msgEl?.value || '',
+                title: 'Portfolio Contact'
               }
             );
             successBox?.classList.remove('hidden');
