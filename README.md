@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website for Computer Science & Engineering students. Built with HTML5, Tailwind CSS, and vanilla JavaScript.
 
-## 🌟 Features
+## Features
 
 - **Fully Responsive Design** - Mobile-first approach, works on all devices
 - **Dark/Light Mode** - Toggle between themes with system preference detection
@@ -15,14 +15,14 @@ A modern, responsive portfolio website for Computer Science & Engineering studen
 - **SEO Optimized** - Meta tags and semantic HTML structure
 - **Performance Optimized** - Fast loading and optimized images
 
-## 🚀 Quick Start
+## Quick Start
 
 1. **Clone or Download** the project files
 2. **Open** `index.html` in your web browser
 3. **Customize** the content with your information
 4. **Deploy** to your preferred hosting platform
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Portfolio/
@@ -32,7 +32,7 @@ Portfolio/
 └── assets/             # Optional: images, icons, etc.
 ```
 
-## 🎨 Customization
+## Customization
 
 ### Personal Information
 Update the following in `index.html`:
@@ -74,7 +74,7 @@ Update the following in `index.html`:
    <form netlify name="contact" method="POST">
    ```
 
-## 🎯 Sections Overview
+## Sections Overview
 
 ### 1. Hero Section
 - Eye-catching gradient background
@@ -91,7 +91,7 @@ Update the following in `index.html`:
 - 5 featured projects with:
   - Project images/thumbnails
   - Descriptions and technologies used
-  - GitHub and live demo links
+  - GitHub links
   - Hover effects and animations
 
 ### 4. Skills Section
@@ -109,7 +109,7 @@ Update the following in `index.html`:
 - Social media links
 - Success/error messages
 
-## 🌙 Theme System
+## Theme System
 
 The website includes a sophisticated theme system:
 
@@ -118,7 +118,7 @@ The website includes a sophisticated theme system:
 - **Persistent Storage** - Theme preference is saved in localStorage
 - **Smooth Transitions** - All theme changes are animated
 
-## 📱 Responsive Design
+## Responsive Design
 
 - **Mobile First** - Designed for mobile devices first
 - **Breakpoints**:
@@ -127,7 +127,7 @@ The website includes a sophisticated theme system:
   - Desktop: > 1024px
 - **Touch Friendly** - Optimized for touch interactions
 
-## 🚀 Deployment
+## Deployment
 
 ### GitHub Pages
 1. Push code to GitHub repository
@@ -145,7 +145,7 @@ The website includes a sophisticated theme system:
 2. Run `vercel` in project directory
 3. Follow the prompts
 
-## 🔧 Browser Support
+## Browser Support
 
 - Chrome (latest)
 - Firefox (latest)
@@ -153,14 +153,14 @@ The website includes a sophisticated theme system:
 - Edge (latest)
 - Mobile browsers
 
-## 📈 Performance Features
+## Performance Features
 
 - **Lazy Loading** - Images load as needed
 - **Optimized CSS** - Tailwind CSS for minimal bundle size
 - **Efficient JavaScript** - Vanilla JS with no heavy frameworks
 - **SEO Optimized** - Proper meta tags and semantic HTML
 
-## 🎨 Customization Tips
+## Customization Tips
 
 ### Adding New Projects
 1. Copy an existing project card in the projects section
@@ -177,7 +177,7 @@ The website includes a sophisticated theme system:
 2. Update the icon, name, and proficiency level
 3. Choose appropriate Font Awesome icons
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Contact Form Not Working
 - Check EmailJS configuration
@@ -198,15 +198,15 @@ The website includes a sophisticated theme system:
 
 This project is open source and available under the [MIT License](LICENSE).
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📞 Support
+## Support
 
 If you have any questions or need help customizing the portfolio, feel free to reach out!
 
 ---
 
-**Happy Coding! 🚀**
+**Happy Coding!**
 # Portfolio
