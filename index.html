@@ -29,7 +29,11 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* prevent horizontal scroll on small screens */
+            overflow-wrap: anywhere;
         }
+        *, *::before, *::after { box-sizing: border-box; }
+        img, video { max-width: 100%; height: auto; }
         
         .gradient-bg {
             background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
@@ -81,12 +85,20 @@
         .hero-container {
             position: relative;
             z-index: 1;
-            min-height: 110vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding-top: 80px; /* Account for fixed navbar */
             padding-bottom: 80px; /* Add extra space at bottom */
+        }
+        
+        @media (max-width: 640px) {
+            .hero-container {
+                min-height: 95vh;
+                padding-top: 16px; /* nav hidden on mobile */
+                padding-bottom: 56px;
+            }
         }
         
         .hero-content {
@@ -110,6 +122,57 @@
             position: relative;
         }
         
+        @media (max-width: 640px) {
+            section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+            .p-8 { padding: 1.25rem !important; }
+            .p-6 { padding: 1rem !important; }
+            .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+            .gap-8 { gap: 1rem !important; }
+            .gap-6 { gap: 0.75rem !important; }
+            .hero-content { padding: 0 1rem; }
+            .hero-title {
+                font-size: clamp(2rem, 9vw, 3.25rem);
+                margin-bottom: 1.25rem;
+                line-height: 1.15;
+            }
+            .hero-description {
+                margin: 0 auto 2rem;
+                padding: 0 0.5rem;
+            }
+            .cta-buttons {
+                gap: 1rem;
+            }
+            .cta-buttons a { width: 100%; text-align: center; }
+            .btn-primary,
+            .btn-secondary {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+            .stat-number { font-size: 2.25rem; }
+            .skill-icon i { font-size: 1.75rem !important; }
+            .text-center.mb-16 { margin-bottom: 2.5rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.125rem; }
+            .text-lg { font-size: 1rem; }
+            .grid-cols-1 { grid-template-columns: 1fr !important; }
+            .md\:grid-cols-2 { grid-template-columns: 1fr !important; }
+            .lg\:grid-cols-3 { grid-template-columns: 1fr !important; }
+            .lg\:grid-cols-4 { grid-template-columns: 1fr !important; }
+            /* Force 2 items per row in Technical Skills on mobile */
+            .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .rounded-2xl { border-radius: 0.75rem; }
+            .card-hover:hover { transform: none; box-shadow: none; }
+            .hero-stats { gap: 1rem; grid-template-columns: 1fr !important; }
+            .stat-item { padding: 1.25rem 1rem; }
+            .nav-link { padding: 0.5rem 0.75rem; }
+            .mobile-nav-link { padding: 0.5rem 0.75rem; }
+            .flex.items-center.h-16 { height: 3.5rem; }
+        }
+
+        @media (max-width: 360px) {
+            .floating-elements { display: none; }
+        }
+
         .hero-title::before {
             content: attr(data-text);
             position: absolute;
@@ -506,9 +569,9 @@
     <!-- Navigation -->
     <nav class="fixed top-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-700" style="z-index: 1000;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-center items-center h-16">
+            <div class="flex justify-between md:justify-center items-center h-16">
                 <!-- Desktop Navigation -->
-                <div class="hidden md:block">
+                <div class="hidden md:block order-2 md:order-1">
                     <div class="flex items-baseline space-x-6">
                         <a href="#home" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
                         <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
@@ -520,9 +583,9 @@
                     </div>
                 </div>
                 
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <!-- Mobile menu button (left on mobile) -->
+                <div class="md:hidden order-1 md:order-2">
+                    <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="ml-2 p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                         <i class="fas fa-bars"></i>
                     </button>
                 </div>
@@ -564,13 +627,14 @@
                 
                 <!-- Subtitle -->
                 <p class="hero-subtitle fade-in">
-                    BIT Mesra, CSE | Looking for Internship | AI Agent | Cybersecurity & NLP
+                    <span class="hidden sm:inline">BIT Mesra, CSE | Seeking Internship | AI Agents, Cybersecurity & NLP</span>
+                    <span class="inline sm:hidden">BIT Mesra, CSE<br>Seeking Internship<br>AI Agents · Cybersecurity · NLP</span>
                 </p>
                 
                 <!-- Description -->
                 <p class="hero-description fade-in">
-                    A builder with a researcher's curiosity, specializing in AI Agents, LLM-powered systems, 
-                    and cybersecurity. Currently pursuing research under Prof. Pravas Ranjan Bal in AI/ML and Cybersecurity.
+                    <span class="hidden sm:inline">A builder with a researcher's curiosity, specializing in AI agents, LLM-powered systems, and cybersecurity. Currently researching AI/ML and security at BIT Mesra.</span>
+                    <span class="inline sm:hidden">A builder with a researcher's curiosity, specializing in AI agents, LLM-powered systems, and cybersecurity. Currently researching AI/ML and security at BIT Mesra.</span>
                 </p>
                 
                 <!-- Call to Action Buttons -->
@@ -917,16 +981,16 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-800">
+    <section id="skills" class="py-16 sm:py-20 bg-gray-50 dark:bg-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Technical Skills</h2>
-                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Technical Skills</h2>
+                <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                     Technologies and tools I work with to bring ideas to life
                 </p>
             </div>
             
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="grid skills-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 <!-- Core Technologies -->
                 <div class="fade-in bg-white dark:bg-gray-900 rounded-2xl p-6 text-center shadow-lg card-hover">
                     <div class="skill-icon text-4xl mb-3">
@@ -1169,6 +1233,28 @@
     
 
     <!-- JavaScript -->
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
+      if (menuBtn && menu) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = menu.classList.toggle('hidden') === false;
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        // Close menu when a mobile nav link is clicked
+        const mobileLinks = menu.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            if (!menu.classList.contains('hidden')) {
+              menu.classList.add('hidden');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      }
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
