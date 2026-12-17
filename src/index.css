@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B0E1A;
+  --color-bg-secondary: #111525;
+  --color-bg-card: #171B2D;
+  --color-bg-elevated: #1D2238;
+  --color-accent-primary: #8B5CF6;
+  --color-accent-secondary: #A78BFA;
+  --color-text-primary: #F5F5FA;
+  --color-text-secondary: #A3A8B8;
+  --color-text-muted: #7C8296;
+  --color-border-subtle: rgba(255, 255, 255, 0.10);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #0B0E1A;
+    color: #F5F5FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0B0E1A;
+    color: #F5F5FA;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A78BFA;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural card highlight matching reference */
+.surface-card {
+  background: linear-gradient(155deg, rgba(28, 32, 54, 0.88) 0%, rgba(17, 21, 37, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.card-violet-corner {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-violet-corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at 92% 8%, rgba(139, 92, 246, 0.18), transparent 65%);
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.25s ease;
+}
+
+.card-violet-corner:hover::before {
+  opacity: 1;
+}
+
+/* Subtle pipeline flow pulse */
+@keyframes flowPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+.animate-flow-arrow {
+  animation: flowPulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-flow-arrow {
+    animation: none;
+  }
+  .surface-card {
+    transition: none;
+  }
+}
