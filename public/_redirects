@@ -1,0 +1,3 @@
+# Preserve static prerendered routes via Netlify file shadowing (no force flag);
+# serve /404.html with HTTP 404 only for non-existent paths.
+/*  /404.html  404
